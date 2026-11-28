@@ -1,0 +1,21 @@
+((* extends 'index.tex.j2' *))
+
+((* block packages *))
+((( super() )))
+\usepackage{needspace}
+((* endblock packages *))
+
+((* block commands *))
+((( super() )))
+\setcounter{secnumdepth}{0}
+% Pandoc marks uncaptioned longtables with \LTcaptype{none}; newer
+% longtable versions still expect that counter to exist.
+\newcounter{none}
+((* endblock commands *))
+
+((* block data_markdown scoped *))
+((* if '\n|' in output.data['text/markdown'] *))
+\Needspace{12\baselineskip}
+((* endif *))
+((( super() )))
+((* endblock data_markdown *))
