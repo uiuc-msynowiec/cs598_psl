@@ -13,6 +13,13 @@
 \newcounter{none}
 ((* endblock commands *))
 
+% Hide saved stderr streams (including warnings) in the PDF.
+((* block stream *))
+((* if output.name != 'stderr' *))
+((( super() )))
+((* endif *))
+((* endblock stream *))
+
 ((* block data_markdown scoped *))
 ((* if '\n|' in output.data['text/markdown'] *))
 \Needspace{12\baselineskip}
